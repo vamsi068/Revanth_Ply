@@ -640,24 +640,6 @@ class PageHeroBanner extends StatelessWidget {
             ],
           ),
         ],
-        if (hero.breadcrumb != null && hero.breadcrumb!.isNotEmpty) ...[
-          const SizedBox(height: 18),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.home_outlined, size: 14, color: AppColors.textLightMuted),
-              const SizedBox(width: 6),
-              Text(
-                hero.breadcrumb!,
-                style: const TextStyle(
-                  color: AppColors.brandOrangeLight,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
-        ],
       ],
     );
   }

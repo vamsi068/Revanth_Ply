@@ -608,7 +608,7 @@ insert into public.site_settings (
   privacy_url, terms_url
 ) values (
   'REVANTH', 'PLY', 'THE REAL PLY', null,
-  'Your trusted partner for premium plywood, block boards & laminates. Built strong. Built to last.',
+  'Your trusted partner for premium plywood sheets, marine ply & calibrated BWP plywood. Built strong. Built to last.',
   '"Strong Sheets. Beautiful Spaces."',
   'IS : 710 & ISO 9001:2015 Certified Manufacturing',
   '© 2025 Revanth Ply. All Rights Reserved.',
@@ -659,8 +659,8 @@ insert into public.page_heroes (
   'home',
   'THE REAL PLY — SINCE 2010',
   'Strong Sheets.', 'Beautiful', 'Spaces.',
-  'India''s trusted manufacturer of IS:710 BWP Marine Ply, MR Commercial Plywood, Block Boards, Flush Doors & Decorative Laminates — engineered at our Vizianagaram, Andhra Pradesh facility.',
-  'Home',
+  'India''s trusted manufacturer of IS:710 BWP Marine Ply, Plywood Sheets, Calibrated BWP Plywood, Fire Retardant Marine Ply & Gurjan Face Hardwood Ply — engineered at our Vizianagaram, Andhra Pradesh facility.',
+  null,
   'assets/images/crops/hero_about.jpg',
   'assets/images/crops/pricelist_inset.jpg',
   'Explore Our Products', '/products',
@@ -676,7 +676,7 @@ insert into public.page_heroes (
   'OUR STORY',
   'About', 'Us', null,
   'Built on trust. Grown with quality. Crafted for homes that last generations. Since 2010, Revanth Ply has been delivering strong, reliable plywood from our state-of-the-art facility in Vizianagaram, Andhra Pradesh to builders, architects and families across India.',
-  'Home > About Us',
+  null,
   'assets/images/crops/hero_about.jpg',
   null,
   'Explore Our Products', '/products',
@@ -690,7 +690,7 @@ insert into public.page_heroes (
   'JOIN OUR TEAM',
   'Build Your Career', 'With', 'Us',
   'Be part of a growing manufacturing and distribution team at Garbham Village, Vizianagaram, AP. We welcome skilled engineers, technicians, quality specialists, and sales leaders who take pride in craftsmanship.',
-  'Home > Careers',
+  null,
   'assets/images/crops/mfg_factory_wide.jpg',
   null,
   'Explore Open Roles', '/careers',
@@ -705,8 +705,8 @@ insert into public.page_heroes (
   'products',
   'OUR RANGE',
   'Our', 'Products', null,
-  'Premium Plywood, Block Board & Laminates For Every Need',
-  'Home > Products',
+  'Premium Plywood Sheets, Marine Ply & Calibrated BWP Plywood For Every Need',
+  null,
   'assets/images/crops/hero_products.jpg',
   null,
   null, null, null, null,
@@ -722,7 +722,7 @@ insert into public.page_heroes (
   'OUR MANUFACTURING',
   'From Timber To', 'Trusted', 'Ply',
   'Our state-of-the-art facility at Garbham Village, Vizianagaram ensures precision at every step — from sustainably sourced timber to final quality-checked sheets you can trust.',
-  'Home > Manufacturing',
+  null,
   'assets/images/crops/hero_manufacturing.jpg',
   null,
   'Explore Products', '/products',
@@ -739,7 +739,7 @@ insert into public.page_heroes (
   'OUR WORK IN PICTURES',
   'Gallery', null, null,
   'Inside our factory, our craft, and the spaces built with Revanth Ply.',
-  'Home > Gallery',
+  null,
   'assets/images/crops/hero_gallery.jpg',
   null,
   null, null, null, null,
@@ -751,10 +751,10 @@ insert into public.page_heroes (
 ),
 (
   'price_list',
-  'HOME > PRICE LIST',
+  'TRANSPARENT PRICING',
   'Price', 'List', null,
   'Transparent pricing for every thickness and grade. Quality you can trust, at prices that build value.',
-  'Home > Price List',
+  null,
   'assets/images/crops/hero_contact.jpg',
   'assets/images/crops/pricelist_inset.jpg',
   null, null, null, null,
@@ -769,7 +769,7 @@ insert into public.page_heroes (
   'GET IN TOUCH',
   'Contact', 'Us', null,
   'We''d love to hear from you. Reach out for product enquiries, dealership, bulk orders or support — our team responds quickly.',
-  'Home > Contact Us',
+  null,
   'assets/images/crops/hero_contact.jpg',
   null,
   null, null, null, null,
@@ -818,7 +818,7 @@ insert into public.trust_badges (section_key, icon_name, title, subtitle, accent
   ('gallery_cta', 'eco', 'Eco Friendly Timber', null, 'white', 2),
   ('gallery_cta', 'local_shipping', 'Pan-India Delivery', null, 'white', 3);
 
--- 5. PRODUCTS
+-- 5. PRODUCTS (Core 5 Revanth Ply Products)
 insert into public.products (
   name, slug, category, grade, thickness_range, thickness_options, finish_options,
   short_tagline, highlight_text, highlight_icon, description,
@@ -843,67 +843,13 @@ insert into public.products (
   true, true, 2
 ),
 (
-  'Block Board', 'block-board', 'Block Board', 'MR Grade', '12mm – 25mm',
-  array['12mm','18mm','19mm','25mm'], array['Natural Veneer','Matte'],
-  'MR & BWR • 12mm – 25mm', 'Sturdy Core • Ideal For Doors', 'view_week',
-  'Seasoned pinewood and hardwood batten core block boards engineered to resist bending, warping, and sagging in tall wardrobes and doors.',
-  72.00, 'POPULAR', 'green',
-  'assets/images/crops/prod_block_board.jpg',
-  true, true, 3
-),
-(
-  'Laminates', 'laminates', 'Laminates', 'Commercial', '0.8mm – 1.0mm',
-  array['4mm','6mm'], array['Gloss','Matte','Textured'],
-  '1.0mm • High Gloss / Matt', 'Textured Finishes', 'texture',
-  'Scratch-resistant decorative high-pressure laminates in contemporary woodgrain, stone, matte, and high-gloss architectural textures.',
-  45.00, 'NEW', 'orange',
-  'assets/images/crops/prod_laminates.jpg',
-  true, true, 4
-),
-(
-  'Hardwood Plywood', 'hardwood-plywood', 'Hardwood Plywood', 'BWR Grade', '6mm – 18mm',
-  array['6mm','12mm','16mm','18mm'], array['Natural Veneer','Gloss'],
-  'Premium Veneer • 6mm – 18mm', 'Elegant Natural Look', 'park',
-  '100% Gurjan and selected hardwood core plywood built for heavy load-bearing furniture, modular kitchens, and luxury panelling.',
-  85.00, null, null,
-  'assets/images/crops/prod_hardwood_plywood.jpg',
-  true, true, 5
-),
-(
-  'Flush Doors', 'flush-doors', 'Flush Doors', 'MR Grade', '25mm – 35mm',
-  array['25mm'], array['Matte','Natural Veneer'],
-  '25mm – 35mm • MR Grade', 'Ready To Use', 'door_front',
-  'Factory-pressed solid core IS:2202 flush doors with high screw-holding capacity, dimensional stability, and borer-proof treatment.',
-  110.00, null, null,
-  'assets/images/crops/prod_flush_doors.jpg',
-  true, false, 6
-),
-(
-  'Commercial Plywood', 'commercial-plywood', 'Plywood Sheets', 'MR Grade', '4mm – 12mm',
-  array['4mm','6mm','12mm'], array['Matte'],
-  'MR Grade • 4mm – 12mm', 'Value For Money', 'savings',
-  'Cost-effective Moisture Resistant IS:303 commercial plywood designed for dry interior partitions, backing panels, and everyday cabinetry.',
-  52.00, null, null,
-  'assets/images/crops/prod_commercial_plywood.jpg',
-  true, false, 7
-),
-(
-  'MDF Boards', 'mdf-boards', 'Laminates', 'Commercial', '12mm – 25mm',
-  array['12mm','16mm','18mm','25mm'], array['Matte','Textured'],
-  '12mm – 25mm • Pre Laminated', 'Smooth Finish', 'auto_awesome',
-  'High-density smooth-surface MDF boards ideal for CNC routing, wall decor, retail fixtures, and seamless painted cabinetry.',
-  48.00, null, null,
-  'assets/images/crops/prod_mdf_boards.jpg',
-  true, false, 8
-),
-(
   'Calibrated BWP Plywood', 'calibrated-bwp-plywood', 'Plywood Sheets', 'BWP Grade', '12mm – 19mm',
   array['12mm','16mm','18mm','19mm'], array['Matte','Natural Veneer'],
   'BWP Grade • Precision Calibrated', 'Zero Thickness Variation', 'straighten',
   'Double-calibrated plywood sanded on imported wide-belt sanders for modular kitchen factories requiring ±0.2mm tolerance.',
   92.00, 'BEST SELLER', 'green',
   'assets/images/crops/gal_02_stack.jpg',
-  false, false, 9
+  true, true, 3
 ),
 (
   'Fire Retardant Marine Ply', 'fire-retardant-marine-ply', 'Marine Ply', 'BWP Grade', '12mm – 19mm',
@@ -912,64 +858,19 @@ insert into public.products (
   'Chemically treated fire-retardant marine plywood engineered for hotels, auditoriums, public buildings, and commercial kitchens.',
   124.00, 'MARINE USE', 'orange',
   'assets/images/crops/prod_marine_ply.jpg',
-  false, false, 10
+  true, true, 4
 ),
 (
-  'Pine Core Block Board', 'pine-core-block-board', 'Block Board', 'BWR Grade', '18mm – 25mm',
-  array['18mm','19mm','25mm'], array['Natural Veneer'],
-  'BWR Grade • Kiln Seasoned', 'Lightweight & Rigid', 'view_week',
-  'Imported kiln-seasoned New Zealand pine batten block board offering superior nail-holding strength and warp-free longevity.',
-  84.00, 'POPULAR', 'green',
-  'assets/images/crops/prod_block_board.jpg',
-  false, false, 11
-),
-(
-  'Acrylic High Gloss Laminate', 'acrylic-high-gloss-laminate', 'Laminates', 'Commercial', '1.0mm – 1.5mm',
-  array['4mm'], array['Gloss'],
-  '1.5mm • Mirror Finish', 'UV & Stain Resistant', 'auto_awesome',
-  'European-grade ultra-gloss acrylic laminates that bring mirror depth and colour stability to contemporary kitchen shutters.',
-  68.00, 'NEW', 'orange',
-  'assets/images/crops/prod_laminates.jpg',
-  false, false, 12
-),
-(
-  'Gurjan Face Hardwood Ply', 'gurjan-face-hardwood-ply', 'Hardwood Plywood', 'BWP Grade', '12mm – 19mm',
+  'Gurjan Face Hardwood Ply', 'gurjan-face-hardwood-ply', 'Gurjan Face Hardwood Ply', 'BWP Grade', '12mm – 19mm',
   array['12mm','16mm','18mm','19mm'], array['Natural Veneer','Gloss'],
   '100% Gurjan Face • Heavy Duty', 'Lifetime Structural Core', 'park',
   'Premium imported Gurjan face veneer combined with high-density eucalyptus core for heirloom-grade wardrobes and beds.',
   105.00, 'BEST SELLER', 'green',
   'assets/images/crops/prod_hardwood_plywood.jpg',
-  false, false, 13
-),
-(
-  'Teak Veneer Flush Door', 'teak-veneer-flush-door', 'Flush Doors', 'BWR Grade', '30mm – 35mm',
-  array['25mm'], array['Natural Veneer','Textured'],
-  'BWR Grade • Natural Teak Face', 'Luxury Entrance Ready', 'door_front',
-  'Water-resistant flush doors finished with natural Burmese teak veneer, chemically treated against termites and borers.',
-  138.00, 'POPULAR', 'green',
-  'assets/images/crops/prod_flush_doors.jpg',
-  false, false, 14
-),
-(
-  'Shuttering Plywood', 'shuttering-plywood', 'Plywood Sheets', 'BWP Grade', '12mm – 18mm',
-  array['12mm','16mm','18mm'], array['Gloss','Matte'],
-  'Film Faced • 30kg / 34kg', 'High Repetition Concrete', 'layers',
-  'Densified phenolic film-faced shuttering plywood engineered for smooth concrete finish and high reuse cycles on construction sites.',
-  78.00, null, null,
-  'assets/images/crops/prod_commercial_plywood.jpg',
-  false, false, 15
-),
-(
-  'Flexible Bendy Plywood', 'flexible-bendy-plywood', 'Hardwood Plywood', 'MR Grade', '6mm – 12mm',
-  array['6mm','12mm'], array['Natural Veneer','Matte'],
-  'MR Grade • Curved Designs', 'Arch & Column Ready', 'waves',
-  'Cross-grain architectural bending plywood that curves cleanly around pillars, reception counters, and custom sculptural interiors.',
-  88.00, 'NEW', 'orange',
-  'assets/images/crops/gal_06_surface.jpg',
-  false, false, 16
+  true, true, 5
 );
 
--- 6. PRICE LIST ITEMS
+-- 6. PRICE LIST ITEMS (Core 5 Revanth Ply Products)
 insert into public.price_list_items (
   product_id, product_name, category, subtitle, grade, grade_color,
   thickness_label, size_feet, price_per_sheet, price_per_sqft, stock_status, image_url, sort_order
@@ -996,79 +897,49 @@ insert into public.price_list_items (
   (select id from public.products where slug = 'plywood-sheets'),
   'Plywood Sheets', 'Plywood Sheets', 'BWP Grade • Water Resistant', 'BWP', 'orange',
   '6 mm', '8 x 4', 1450.00, 45.00, 'In Stock',
-  'assets/images/crops/prod_commercial_plywood.jpg', 4
-),
-(
-  (select id from public.products where slug = 'marine-ply'),
-  'Marine Ply', 'Marine Ply', 'BWP Grade • Boats & Bathrooms', 'BWP', 'orange',
-  '12 mm', '8 x 4', 2850.00, 89.00, 'In Stock',
-  'assets/images/crops/prod_marine_ply.jpg', 5
-),
-(
-  (select id from public.products where slug = 'block-board'),
-  'Block Board', 'Block Board', 'MR Grade • For Doors & Furniture', 'MR', 'green',
-  '18 mm', '8 x 4', 2450.00, 77.00, 'In Stock',
-  'assets/images/crops/prod_block_board.jpg', 6
-),
-(
-  (select id from public.products where slug = 'laminates'),
-  'Laminates', 'Laminates', '0.8 mm • Matt & Textured', '0.8 mm', 'slate',
-  '0.8 mm', '8 x 4', 950.00, 30.00, 'Limited Stock',
-  'assets/images/crops/prod_laminates.jpg', 7
-),
-(
-  (select id from public.products where slug = 'hardwood-plywood'),
-  'Hardwood Plywood', 'Hardwood Plywood', 'Premium • For Heavy Furniture', 'MR', 'green',
-  '16 mm', '8 x 4', 3250.00, 102.00, 'In Stock',
-  'assets/images/crops/prod_hardwood_plywood.jpg', 8
+  'assets/images/crops/prod_plywood_sheets.jpg', 4
 ),
 (
   (select id from public.products where slug = 'plywood-sheets'),
   'Plywood Sheets', 'Plywood Sheets', 'MR Grade • Heavy Cabinets', 'MR', 'green',
   '18 mm', '8 x 4', 2780.00, 87.00, 'In Stock',
-  'assets/images/crops/prod_plywood_sheets.jpg', 9
+  'assets/images/crops/prod_plywood_sheets.jpg', 5
+),
+(
+  (select id from public.products where slug = 'marine-ply'),
+  'Marine Ply', 'Marine Ply', 'BWP Grade • Boats & Bathrooms', 'BWP', 'orange',
+  '12 mm', '8 x 4', 2850.00, 89.00, 'In Stock',
+  'assets/images/crops/prod_marine_ply.jpg', 6
 ),
 (
   (select id from public.products where slug = 'marine-ply'),
   'Marine Ply', 'Marine Ply', 'BWP Grade • IS:710 Kitchens', 'BWP', 'orange',
   '18 mm', '8 x 4', 3680.00, 115.00, 'In Stock',
-  'assets/images/crops/prod_marine_ply.jpg', 10
+  'assets/images/crops/prod_marine_ply.jpg', 7
 ),
 (
   (select id from public.products where slug = 'marine-ply'),
   'Marine Ply', 'Marine Ply', 'BWP Grade • Structural Marine', 'BWP', 'orange',
   '19 mm', '8 x 4', 3890.00, 122.00, 'In Stock',
-  'assets/images/crops/prod_marine_ply.jpg', 11
+  'assets/images/crops/prod_marine_ply.jpg', 8
 ),
 (
-  (select id from public.products where slug = 'block-board'),
-  'Block Board', 'Block Board', 'BWP Grade • Exterior Doors', 'BWP', 'orange',
-  '19 mm', '8 x 4', 2960.00, 93.00, 'In Stock',
-  'assets/images/crops/prod_block_board.jpg', 12
+  (select id from public.products where slug = 'calibrated-bwp-plywood'),
+  'Calibrated BWP Plywood', 'Plywood Sheets', 'BWP Grade • Precision Calibrated', 'BWP', 'orange',
+  '16 mm', '8 x 4', 2950.00, 92.00, 'In Stock',
+  'assets/images/crops/gal_02_stack.jpg', 9
 ),
 (
-  (select id from public.products where slug = 'block-board'),
-  'Block Board', 'Block Board', 'BWR Grade • Pine Core', 'BWR', 'blue',
-  '25 mm', '8 x 4', 3450.00, 108.00, 'Limited Stock',
-  'assets/images/crops/prod_block_board.jpg', 13
+  (select id from public.products where slug = 'fire-retardant-marine-ply'),
+  'Fire Retardant Marine Ply', 'Marine Ply', 'IS:5509 • Fire & Water Safe', 'BWP', 'orange',
+  '18 mm', '8 x 4', 3960.00, 124.00, 'In Stock',
+  'assets/images/crops/prod_marine_ply.jpg', 10
 ),
 (
-  (select id from public.products where slug = 'laminates'),
-  'Laminates', 'Laminates', '1.0 mm • High Gloss Designer', '1.0 mm', 'slate',
-  '1.0 mm', '8 x 4', 1380.00, 43.00, 'In Stock',
-  'assets/images/crops/prod_laminates.jpg', 14
-),
-(
-  (select id from public.products where slug = 'hardwood-plywood'),
-  'Hardwood Plywood', 'Hardwood Plywood', 'BWR Grade • Gurjan Core', 'BWR', 'blue',
-  '18 mm', '8 x 4', 3590.00, 112.00, 'In Stock',
-  'assets/images/crops/prod_hardwood_plywood.jpg', 15
-),
-(
-  (select id from public.products where slug = 'flush-doors'),
-  'Flush Doors', 'Block Board', 'MR Grade • Solid Timber Core', 'MR', 'green',
-  '30 mm', '7 x 3', 2890.00, 138.00, 'In Stock',
-  'assets/images/crops/prod_flush_doors.jpg', 16
+  (select id from public.products where slug = 'gurjan-face-hardwood-ply'),
+  'Gurjan Face Hardwood Ply', 'Gurjan Face Hardwood Ply', '100% Gurjan Face • Heavy Duty', 'BWP', 'orange',
+  '18 mm', '8 x 4', 3360.00, 105.00, 'In Stock',
+  'assets/images/crops/prod_hardwood_plywood.jpg', 11
 );
 
 -- 7. COMPANY STATS
@@ -1096,7 +967,7 @@ insert into public.about_sections (
   'Strong Sheets. Honest Craft.',
   'Real Value.',
   null,
-  'Revanth Ply began with a simple belief — India deserves plywood that performs better and lasts longer. What started as a single manufacturing unit is today a trusted name in premium plywood, block boards and laminates, serving homes, furniture makers and large projects nationwide.',
+  'Revanth Ply began with a simple belief — India deserves plywood that performs better and lasts longer. What started as a single manufacturing unit is today a trusted name in premium plywood sheets, marine ply and calibrated BWP plywood, serving homes, furniture makers and large projects nationwide.',
   'We combine advanced technology, carefully selected timber and strict quality control at every stage — from log selection to final dispatch — so every sheet you receive is strong, stable and ready to build beautiful, long-lasting spaces.',
   'assets/images/crops/about_craftsman.jpg',
   'assets/images/crops/about_ply_inset.jpg',
@@ -1207,7 +1078,7 @@ insert into public.about_sections (
   'CRAFTED AT REVANTH PLY, GARBHAM, VIZIANAGARAM — ANDHRA PRADESH',
   'Strong Sheets.',
   'Beautiful Spaces.',
-  'Discover our complete range of IS:710 Marine Ply, MR Plywood, Block Boards & Laminates.',
+  'Discover our complete range of IS:710 Marine Ply, Plywood Sheets, Calibrated BWP Plywood & Gurjan Face Hardwood Ply.',
   null, null,
   'assets/images/crops/about_promise_bg.jpg',
   null, null, null,
@@ -1407,7 +1278,7 @@ insert into public.job_openings (
     'Conduct architect and carpenter meets to drive brand awareness'
   ],
   array[
-    'Proven B2B sales track record in plywood, laminates, or building materials',
+    'Proven B2B sales track record in plywood, timber panels, or building materials',
     'Strong Telugu, Hindi, and English communication skills',
     'Willingness to travel extensively within assigned territory'
   ],

@@ -46,16 +46,16 @@ class _GoogleMapEmbedState extends State<GoogleMapEmbed> {
           ..style.height = '100%'
           ..style.overflow = 'hidden';
 
-        // Shift iframe symmetrically vertically to hide Google's top-left
-        // "Open in Maps" chrome & bottom-left thumbnail while keeping pin centered.
+        // Shift iframe symmetrically vertically to hide Google's entire top-left
+        // place/rating/Open-in-Maps card & bottom controls while keeping pin centered.
         final iframe = web.HTMLIFrameElement()
           ..src = _safeEmbedUrl
           ..title = widget.title
           ..style.position = 'absolute'
-          ..style.top = '-58px'
+          ..style.top = '-175px'
           ..style.left = '0'
           ..style.width = '100%'
-          ..style.height = 'calc(100% + 116px)'
+          ..style.height = 'calc(100% + 350px)'
           ..style.border = '0'
           ..loading = 'lazy'
           ..referrerPolicy = 'strict-origin-when-cross-origin'
