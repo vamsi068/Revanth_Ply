@@ -276,7 +276,7 @@ class AboutPage extends StatelessWidget {
                         children: [
                           if (quality != null)
                             Expanded(
-                              flex: 36,
+                              flex: 32,
                               child: _QualityBlock(
                                 quality: quality,
                                 onNavigate: onNavigate,
@@ -284,15 +284,15 @@ class AboutPage extends StatelessWidget {
                             ),
                           if (quality?.imageUrl != null &&
                               quality!.imageUrl!.isNotEmpty) ...[
-                            const SizedBox(width: 20),
+                            const SizedBox(width: 18),
                             Expanded(
-                              flex: 18,
+                              flex: 16,
                               child: _QualityImageCard(quality: quality),
                             ),
                           ],
-                          const SizedBox(width: 20),
+                          const SizedBox(width: 18),
                           Expanded(
-                            flex: 46,
+                            flex: 52,
                             child: _TeamGrid(team: team, isCompact: false),
                           ),
                         ],
@@ -1023,74 +1023,135 @@ class _TeamGrid extends StatelessWidget {
   final List<TeamMember> team;
   final bool isCompact;
 
+  Widget _avatarFallback() {
+    return Container(
+      color: const Color(0xFFE3E6E8),
+      alignment: Alignment.bottomCenter,
+      child: const Icon(
+        Icons.person_rounded,
+        size: 96,
+        color: Color(0xFFAEB4B9),
+      ),
+    );
+  }
+
+  Widget _buildCard(TeamMember member) {
+    final rawUrl = member.imageUrl.trim();
+    // Show clean avatar placeholder until real portraits are uploaded to Supabase Storage
+    final isRealUploadedPhoto = rawUrl.startsWith(
+      'https://tzwakrqshmqnwybwxcnb.supabase.co/storage/',
+    );
+
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: const Color(0xFFEBE7E0)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x1F000000),
+            blurRadius: 10,
+            offset: Offset(0, 4),
+          ),
+        ],
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AspectRatio(
+            aspectRatio: 1.08,
+            child: isRealUploadedPhoto
+                ? Image.network(
+                    rawUrl,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => Image.asset(
+                      'assets/images/team_placeholder.png',
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => _avatarFallback(),
+                    ),
+                  )
+                : Image.asset(
+                    'assets/images/team_placeholder.png',
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => _avatarFallback(),
+                  ),
+          ),
+          Container(
+            width: double.infinity,
+            color: Colors.white,
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    member.name,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    style: const TextStyle(
+                      fontFamily: 'Plus Jakarta Sans',
+                      fontWeight: FontWeight.w800,
+                      fontSize: 13.5,
+                      color: AppColors.textDark,
+                      height: 1.2,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 3),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    member.role,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFFA86A35),
+                      height: 1.25,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: team.length,
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: isCompact ? 2 : 4,
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
-        childAspectRatio: 0.72,
-      ),
-      itemBuilder: (ctx, i) {
-        final member = team[i];
-        return Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Column(
-            children: [
-              Expanded(
-                flex: 70,
-                child: NetworkPhoto(
-                  url: member.imageUrl,
-                  width: double.infinity,
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(10),
-                  ),
-                ),
-              ),
-              Expanded(
-                flex: 30,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        member.name,
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w800,
-                          fontSize: 13,
-                          color: AppColors.textDark,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        member.role,
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 11,
-                          color: AppColors.textMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
+    if (team.isEmpty) return const SizedBox.shrink();
+
+    if (isCompact) {
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          final cardWidth = (constraints.maxWidth - 12) / 2;
+          return Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: team
+                .map((m) => SizedBox(width: cardWidth, child: _buildCard(m)))
+                .toList(),
+          );
+        },
+      );
+    }
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (int i = 0; i < team.length; i++) ...[
+          Expanded(child: _buildCard(team[i])),
+          if (i != team.length - 1) const SizedBox(width: 12),
+        ],
+      ],
     );
   }
 }

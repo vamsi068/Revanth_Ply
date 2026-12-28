@@ -1229,10 +1229,10 @@ insert into public.about_sections (
 
 -- 9. TEAM MEMBERS
 insert into public.team_members (name, role, image_url, sort_order) values
-  ('Rajesh Kumar', 'Founder & Managing Director', 'assets/images/crops/team_rajesh.jpg', 1),
-  ('Amit Sharma', 'Head of Manufacturing', 'assets/images/crops/team_amit.jpg', 2),
-  ('Priya Nair', 'Head of Quality Control', 'assets/images/crops/team_priya.jpg', 3),
-  ('Vikram Singh', 'Head of Sales & Distribution', 'assets/images/crops/team_vikram.jpg', 4);
+  ('Rajesh Kumar', 'Founder & Managing Director', 'assets/images/team_placeholder.png', 1),
+  ('Amit Sharma', 'Head of Manufacturing', 'assets/images/team_placeholder.png', 2),
+  ('Priya Nair', 'Head of Quality Control', 'assets/images/team_placeholder.png', 3),
+  ('Vikram Singh', 'Head of Sales & Distribution', 'assets/images/team_placeholder.png', 4);
 
 -- 10. MANUFACTURING STAGES
 insert into public.manufacturing_stages (
