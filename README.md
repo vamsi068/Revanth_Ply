@@ -1,17 +1,22 @@
-# revanth_ply
+# Revanth Ply — Official Web Application
 
-A new Flutter project.
+Official Flutter Web application for **Revanth Ply** (*"Strong Sheets. Beautiful Spaces."*), backed by **Supabase** with a unified header and footer across all pages (`Home`, `About Us`, `Careers`, `Products`, `Manufacturing`, `Gallery`, `Price List`, and `Contact`).
 
-## Getting Started
+## Live Deployment (GitHub Pages)
+Automated deployment is configured in [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
 
-This project is a starting point for a Flutter application.
+### One-Time GitHub Pages Setting
+1. Open your GitHub repository → **Settings** → **Pages**.
+2. Under **Build and deployment → Source**, change **Deploy from a branch** to **GitHub Actions**.
+3. Push to `main` (or run **Actions → Deploy Revanth Ply to GitHub Pages → Run workflow**).
 
-A few resources to get you started if this is your first Flutter project:
+Your site will publish at: `https://vamsi068.github.io/Revanth_Ply/`
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Supabase Setup
+Run [`supabase/schema.sql`](supabase/schema.sql) in your Supabase **SQL Editor** to create all tables, RLS policies, firewall constraints, anti-flood triggers, and seed data.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Local Development
+```bash
+flutter pub get
+flutter run -d chrome
+```
