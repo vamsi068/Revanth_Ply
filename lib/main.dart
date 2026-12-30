@@ -51,7 +51,30 @@ class _AppRouterHostState extends State<_AppRouterHost> {
   @override
   void initState() {
     super.initState();
-    _loadAllData();
+    final cached = SupabaseApi.instance.loadCachedSiteBundle();
+    if (cached != null) {
+      // Instant render on frame 1 from cache / early HTML prefetch,
+      // then silently revalidate fresh data from Supabase in background.
+      _bundle = cached;
+      _loading = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _warmAssetCache(cached);
+      });
+      _refreshSilently();
+    } else {
+      _loadAllData();
+    }
+  }
+
+  Future<void> _refreshSilently() async {
+    try {
+      final fresh =
+          await SupabaseApi.instance.fetchSiteBundle(forceRefresh: true);
+      if (!mounted) return;
+      setState(() => _bundle = fresh);
+    } catch (_) {
+      // Keep already-rendered cached bundle smoothly if offline.
+    }
   }
 
   @override

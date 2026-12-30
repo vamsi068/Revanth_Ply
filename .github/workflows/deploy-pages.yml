@@ -44,8 +44,8 @@ jobs:
           else
             BASE_HREF="/${{ github.event.repository.name }}/"
           fi
-          echo "Building with base-href: $BASE_HREF"
-          flutter build web --release --base-href "$BASE_HREF"
+          echo "Building Wasm+JS with base-href: $BASE_HREF"
+          flutter build web --release --wasm --base-href "$BASE_HREF"
           cp build/web/index.html build/web/404.html
           touch build/web/.nojekyll
 

@@ -574,6 +574,37 @@ create policy "Public insert career_applications"
     and length(trim(email)) >= 5
   );
 
+-- ----------------------------------------------------------------------------
+-- SINGLE-REQUEST BUNDLE RPC (Replaces 13 HTTP calls with 1 fast query)
+-- Uses SECURITY INVOKER so all RLS policies remain strictly enforced.
+-- ----------------------------------------------------------------------------
+create or replace function public.get_site_bundle()
+returns jsonb
+language sql
+stable
+security invoker
+set search_path = ''
+as $$
+  select jsonb_build_object(
+    'site_settings', coalesce((select jsonb_agg(t) from (select * from public.site_settings limit 1) t), '[]'::jsonb),
+    'navigation_items', coalesce((select jsonb_agg(t order by t.sort_order asc) from public.navigation_items t where t.is_active = true), '[]'::jsonb),
+    'page_heroes', coalesce((select jsonb_agg(t) from public.page_heroes t), '[]'::jsonb),
+    'trust_badges', coalesce((select jsonb_agg(t order by t.sort_order asc) from public.trust_badges t where t.is_active = true), '[]'::jsonb),
+    'products', coalesce((select jsonb_agg(t order by t.sort_order asc) from public.products t where t.is_active = true), '[]'::jsonb),
+    'price_list_items', coalesce((select jsonb_agg(t order by t.sort_order asc) from public.price_list_items t where t.is_active = true), '[]'::jsonb),
+    'company_stats', coalesce((select jsonb_agg(t order by t.sort_order asc) from public.company_stats t where t.is_active = true), '[]'::jsonb),
+    'about_sections', coalesce((select jsonb_agg(t) from public.about_sections t), '[]'::jsonb),
+    'team_members', coalesce((select jsonb_agg(t order by t.sort_order asc) from public.team_members t where t.is_active = true), '[]'::jsonb),
+    'manufacturing_stages', coalesce((select jsonb_agg(t order by t.step_number asc) from public.manufacturing_stages t where t.is_active = true), '[]'::jsonb),
+    'manufacturing_highlights', coalesce((select jsonb_agg(t order by t.sort_order asc) from public.manufacturing_highlights t where t.is_active = true), '[]'::jsonb),
+    'gallery_items', coalesce((select jsonb_agg(t order by t.sort_order asc) from public.gallery_items t where t.is_active = true), '[]'::jsonb),
+    'job_openings', coalesce((select jsonb_agg(t order by t.sort_order asc) from public.job_openings t where t.is_active = true), '[]'::jsonb)
+  );
+$$;
+
+revoke all on function public.get_site_bundle() from public;
+grant execute on function public.get_site_bundle() to anon, authenticated;
+
 -- ============================================================================
 -- SEED DATA (Clean refresh for content tables; preserves enquiries & applications)
 -- ============================================================================

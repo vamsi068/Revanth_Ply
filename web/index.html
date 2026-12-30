@@ -9,7 +9,7 @@
   <meta name="description" content="Revanth Ply — Premium Plywood Sheets, Marine Ply, Calibrated BWP Plywood & Gurjan Face Hardwood Ply. Built strong. Built to last.">
 
   <!-- Web Security & Firewall Policies -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://tzwakrqshmqnwybwxcnb.supabase.co; connect-src 'self' https://tzwakrqshmqnwybwxcnb.supabase.co https://www.gstatic.com https://fonts.gstatic.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.gstatic.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://tzwakrqshmqnwybwxcnb.supabase.co; connect-src 'self' https://tzwakrqshmqnwybwxcnb.supabase.co https://www.gstatic.com https://fonts.gstatic.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self';">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -19,15 +19,43 @@
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <!-- Preconnect to accelerate API & Font handshakes -->
+  <!-- Preconnect to accelerate runtime, API & font handshakes -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://www.gstatic.com">
   <link rel="preconnect" href="https://tzwakrqshmqnwybwxcnb.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="https://tzwakrqshmqnwybwxcnb.supabase.co">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Non-blocking Google Fonts load -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"></noscript>
 
   <title>Revanth Ply — Strong Sheets. Beautiful Spaces.</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Early parallel prefetch of backend data while Flutter runtime downloads -->
+  <script>
+    (function () {
+      try {
+        fetch('https://tzwakrqshmqnwybwxcnb.supabase.co/rest/v1/rpc/get_site_bundle', {
+          method: 'POST',
+          headers: {
+            'apikey': 'sb_publishable_XefuR94Y6CRI_94nx-zlJA_JkKIScD4',
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: '{}'
+        }).then(function (r) {
+          return r.ok ? r.text() : null;
+        }).then(function (txt) {
+          if (txt && txt.length > 50) {
+            try { localStorage.setItem('revanth_ply_bundle_v2', txt); } catch (e) {}
+          }
+        }).catch(function () {});
+      } catch (e) {}
+    })();
+  </script>
 
   <style>
     html, body {
@@ -47,13 +75,13 @@
       justify-content: center;
       background: radial-gradient(circle at center, #1F1B16 0%, #141414 70%);
       z-index: 9999;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.25s ease;
     }
     #rp-splash img {
       height: 84px;
       max-width: 80vw;
       object-fit: contain;
-      animation: rpPulse 1.8s ease-in-out infinite;
+      animation: rpPulse 1.6s ease-in-out infinite;
     }
     #rp-splash .rp-bar {
       margin-top: 22px;
@@ -71,7 +99,7 @@
       width: 45%;
       border-radius: 99px;
       background: linear-gradient(90deg, #52B748, #EB7A1C);
-      animation: rpSlide 1.15s ease-in-out infinite;
+      animation: rpSlide 1.0s ease-in-out infinite;
     }
     @keyframes rpPulse {
       0%, 100% { opacity: 0.92; transform: scale(1); }
@@ -93,7 +121,7 @@
       var splash = document.getElementById('rp-splash');
       if (splash) {
         splash.style.opacity = '0';
-        setTimeout(function () { splash.remove(); }, 350);
+        setTimeout(function () { splash.remove(); }, 250);
       }
     });
   </script>
